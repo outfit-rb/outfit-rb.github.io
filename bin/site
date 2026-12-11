@@ -1,0 +1,20 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Builds the site into site/ with RDoc from Outfit's docs, which live in
+# outfit-rb/.github beside the organization's profile, so that the release
+# automation that updates both writes to one repository. The Pages workflow
+# checks that repository out and passes its docs folder; on a computer
+# whose outfit-rb/.github is checked out beside this one, it needs none:
+#
+#   bundle exec bin/site [DOCS]
+require_relative "../lib/outfit_docs"
+
+root = File.expand_path("..", __dir__)
+docs = File.expand_path(ARGV.fetch(0) { File.join(root, "..", ".github", "docs") })
+abort "bin/site: no docs folder at #{docs}" unless File.directory?(docs)
+
+Dir.chdir(File.dirname(docs))
+folder = File.basename(docs)
+RDoc::RDoc.new.document(["--quiet", "--markup", "markdown", "--page-dir", folder, "--main", "index.md",
+  "--title", "Outfit", "--output", File.join(root, "site"), folder])

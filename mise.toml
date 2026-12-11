@@ -1,0 +1,4 @@
+# The tools that build the site. None of them reaches a ruby, so each is
+# asked for by a range, not pinned.
+[tools]
+ruby = "4.0"

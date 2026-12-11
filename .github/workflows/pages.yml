@@ -1,0 +1,76 @@
+# Builds the site with RDoc and lib/outfit_docs.rb (bin/site) from the docs
+# in outfit-rb/.github, a public repository this job checks out with no
+# token, and publishes it to GitHub Pages: on each push to trunk, and when
+# a repository_dispatch of docs-changed says the docs moved. The Ruby is
+# setup-ruby's prebuilt build of the version mise.toml asks for. Every
+# action is pinned by SHA.
+
+name: Pages
+
+on:
+  push:
+    branches: [trunk]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs-changed]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: outfit-rb/.github
+          path: outfit-docs
+          persist-credentials: false
+
+      - name: Read the Ruby version
+        id: ruby
+        run: echo "version=$(sed -n 's/^ruby = "\([^"]*\)".*/\1/p' mise.toml)" >> "$GITHUB_OUTPUT"
+
+      - uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        with:
+          ruby-version: ${{ steps.ruby.outputs.version }}
+          bundler-cache: true
+
+      - name: Build the site
+        run: bundle exec bin/site outfit-docs/docs
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    name: Publish the site
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

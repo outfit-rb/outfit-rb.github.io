@@ -1,0 +1,14 @@
+version = 1
+
+# The code that builds the site, which never reaches a ruby. Where two
+# annotations match a file, the later one wins.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# The documentation. Its examples are snippets under MIT-0, marked in place.
+[[annotations]]
+path = ["**/*.md"]
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
