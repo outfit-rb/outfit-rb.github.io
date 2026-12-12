@@ -9,7 +9,7 @@ mise install
 mise x -- bin/site
 ```
 
-Then open `site/index.html`. To build from a checkout of outfit-rb/.github elsewhere, give its path: `mise x -- bin/site PATH/TO/.github`. The site holds the docs as they are in that checkout, changes you haven't committed included. `mise.lock` pins RDoculous and Ruby, with the SHA-256 of each platform's download.
+Then open `site/index.html`. To build from a checkout of outfit-rb/.github elsewhere, give its path: `mise x -- bin/site PATH/TO/.github`. The site holds the docs as they are in that checkout, changes you haven't committed included. When a link between the site's pages, or to a heading on one, leads nowhere, `bin/site` prints it and fails, and leaves `site/` as it was. `mise.lock` pins RDoculous and Ruby, with the SHA-256 of each platform's download.
 
 RDoculous's settings for the site are in [`.config/rdoculous/config.kdl`](.config/rdoculous/config.kdl). `mise x -- bin/check` runs the tests.
 

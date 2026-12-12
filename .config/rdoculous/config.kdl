@@ -1,3 +1,6 @@
 // RDoculous's settings for the site. bin/site puts this file where
 // RDoculous reads it, in the project it builds.
 name "Outfit"
+// RDoculous fails the build when a link between the site's pages, or to a
+// heading on one, leads nowhere, so the Pages workflow never publishes it.
+check-links #true
