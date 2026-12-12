@@ -11,12 +11,9 @@ module OutfitSite
     def initialize: (String folder) -> void
 
     # Runs git with +arguments+, each passed to git as it is, with no shell,
-    # and returns what git prints on standard output. Passes +input+ on
-    # standard input and +env+ in git's environment. Raises Error when git
-    # fails, with what git printed on standard error, and when git runs past
-    # +timeout+ seconds, after it ends git and every process git started.
-    # With no +timeout+, waits for git however long it runs.
-    def run: (*String arguments, ?input: String, ?env: Hash[String, String], ?timeout: Numeric?) -> String
+    # and returns what git prints on standard output. Raises Error when git
+    # fails, with what git printed on standard error.
+    def run: (*String arguments) -> String
   end
 
   # The repository that RDoculous builds the site from, made in a new folder
