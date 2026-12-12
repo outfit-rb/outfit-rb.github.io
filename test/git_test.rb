@@ -4,6 +4,7 @@ require "test_helper"
 
 class GitTest < Minitest::Test
   include Repositories
+  parallelize_me!
 
   def test_gives_what_git_prints
     assert_equal "true\n", OutfitSite::Git.new(repository).run("rev-parse", "--is-inside-work-tree")

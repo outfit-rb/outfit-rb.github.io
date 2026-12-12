@@ -4,6 +4,7 @@ require "test_helper"
 
 class ProjectTest < Minitest::Test
   include Repositories
+  parallelize_me!
 
   def setup
     @docs = repository
