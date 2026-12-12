@@ -2,8 +2,9 @@
 # frozen_string_literal: true
 
 # Builds the site into site/ with RDoculous, from Outfit's docs, which live in
-# outfit-rb/.github beside the organization's profile. The Pages workflow
-# checks that repository out and passes its folder; on a computer whose
+# outfit-rb/.github beside the organization's profile, and the release tags of
+# outfit-rb/builds, the releases the docs describe. The Pages workflow checks
+# outfit-rb/.github out and passes its folder; on a computer whose
 # outfit-rb/.github is checked out beside this repository, it needs none.
 # mise puts the rdoculous that mise.toml pins on PATH:
 #
@@ -11,13 +12,16 @@
 require "tmpdir"
 require_relative "../lib/outfit_site"
 
+BUILDS = "https://github.com/outfit-rb/builds"
+
 root = File.expand_path("..", __dir__)
 docs = File.expand_path(ARGV.fetch(0) { File.join(root, "..", ".github") })
 abort "bin/site: no checkout of outfit-rb/.github at #{docs}" unless File.exist?(File.join(docs, ".git"))
 
 built = Dir.mktmpdir("outfit-site") do |folder|
   project = File.join(folder, "outfit")
-  OutfitSite::Project.new(project).assemble(docs:, settings: File.join(root, OutfitSite::Project::SETTINGS))
+  settings = File.join(root, OutfitSite::Project::SETTINGS)
+  OutfitSite::Project.new(project).assemble(docs:, settings:, builds: BUILDS, err: $stderr)
   system("rdoculous", "build", "--output", File.join(root, "site"), chdir: project)
 rescue OutfitSite::Error => error
   abort "bin/site: #{error.message}"
