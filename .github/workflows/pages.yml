@@ -1,22 +1,18 @@
 # Builds the site with RDoculous (bin/site) from the docs in outfit-rb/.github,
 # a public repository this job checks out with no token, and publishes it to
-# GitHub Pages: on each push to trunk, each day, and when a
-# repository_dispatch of docs-changed says the docs moved. mise installs the
-# RDoculous and the Ruby that mise.lock pins, each checked against its
-# SHA-256. Every action is pinned by SHA.
+# GitHub Pages: on each push to trunk, when a repository_dispatch of
+# docs-changed says the docs moved, and by hand. mise installs the RDoculous and
+# the Ruby that mise.lock pins, each checked against its SHA-256. Every action
+# is pinned by SHA.
 
 name: Pages
 
 on:
   push:
     branches: [trunk]
+  workflow_dispatch:
   # outfit-rb/.github's Site workflow sends docs-changed when a push
   # changes its docs or profile, with a token of the release GitHub App.
-  # Until a run started by docs-changed shows that the App can send it
-  # here, the site is also built each day.
-  schedule:
-    - cron: "17 6 * * *"
-  workflow_dispatch:
   repository_dispatch:
     types: [docs-changed]
 
