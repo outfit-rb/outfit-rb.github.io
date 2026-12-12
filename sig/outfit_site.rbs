@@ -30,12 +30,6 @@ module OutfitSite
     # in the project.
     SETTINGS: String
 
-    # A release's tag, vMAJOR.MINOR.PATCH, the only tags RDoculous builds.
-    RELEASE: Regexp
-
-    # The author and committer of each commit the project makes for a release.
-    IDENTITY: Hash[String, String]
-
     # A project to be made at +folder+, which must be missing or empty.
     def initialize: (String folder) -> void
 
@@ -43,17 +37,7 @@ module OutfitSite
     # files of its checkout as they are, without symbolic links and files git
     # ignores, with the checkout's PROFILE as its README.md, and with the
     # settings file at +settings+ at SETTINGS. Changes nothing at +docs+.
-    #
-    # For each tag that matches RELEASE in the git repository at the URL
-    # +builds+, the project has a tag of the same name, on a commit that holds
-    # the files of the newest commit of +docs+ made by that tag's date (or, for
-    # a tag without one, its commit's date), with that commit's PROFILE as its
-    # README.md. A release older than every commit of +docs+ gets no tag. Says
-    # on +err+ where it reads the tags from before it does, and gives git two
-    # minutes to read them.
-    #
-    # Raises Error when git can't read +docs+ or +builds+, and when +docs+ is
-    # a shallow clone, which lacks the commits that releases need.
-    def assemble: (docs: String, settings: String, builds: String, err: IO | StringIO) -> void
+    # Raises Error when git can't read +docs+.
+    def assemble: (docs: String, settings: String) -> void
   end
 end

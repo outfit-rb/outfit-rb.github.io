@@ -1,18 +1,18 @@
 # Builds the site with RDoculous (bin/site) from the docs in outfit-rb/.github,
-# a public repository this job checks out with no token, and the release tags
-# of outfit-rb/builds, and publishes it to GitHub Pages: on each push to
-# trunk, each hour, and when a repository_dispatch of docs-changed says the
-# docs moved. mise installs the RDoculous and the Ruby that mise.lock pins,
-# each checked against its SHA-256. Every action is pinned by SHA.
+# a public repository this job checks out with no token, and publishes it to
+# GitHub Pages: on each push to trunk, each hour, and when a
+# repository_dispatch of docs-changed says the docs moved. mise installs the
+# RDoculous and the Ruby that mise.lock pins, each checked against its
+# SHA-256. Every action is pinned by SHA.
 
 name: Pages
 
 on:
   push:
     branches: [trunk]
-  # Neither outfit-rb/.github nor outfit-rb/builds tells this repository when
-  # the docs, the profile, or a release changes, so the site is built again
-  # each hour, and shows them within one.
+  # outfit-rb/.github doesn't tell this repository when the docs or the
+  # profile changes, so the site is built again each hour, and shows them
+  # within one.
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -46,8 +46,6 @@ jobs:
           repository: outfit-rb/.github
           path: outfit-docs
           persist-credentials: false
-          # bin/site finds each release's docs in the history.
-          fetch-depth: 0
 
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         env:
