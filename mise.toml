@@ -1,5 +1,9 @@
 # The tools that build the site. mise.lock pins each one, with the SHA-256 of
-# each platform's download.
+# each platform's download. An older mise than the one that wrote mise.lock,
+# and the one the Pages workflow installs, can't read it: mise 2026.11.10
+# calls its version 5 unsupported.
+min_version = "2026.12.2"
+
 [tools]
 ruby = "4.0"
 # RDoculous's archive holds the app in a folder named for its platform. With
