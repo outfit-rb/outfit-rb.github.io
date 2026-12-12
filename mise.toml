@@ -1,4 +1,8 @@
-# The tools that build the site. None of them reaches a ruby, so each is
-# asked for by a range, not pinned.
+# The tools that build the site. mise.lock pins each one, with the SHA-256 of
+# each platform's download.
 [tools]
 ruby = "4.0"
+# RDoculous's archive holds the app in a folder named for its platform. With
+# strip_components and bin_path, mise puts the app's rdoculous on PATH, not
+# the Ruby it carries.
+"github:setdef/RDoculous" = { version = "0.1.4", strip_components = 1, bin_path = "." }

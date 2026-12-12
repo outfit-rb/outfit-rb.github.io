@@ -1,0 +1,43 @@
+# The code that bin/site runs to build Outfit's documentation site with
+# RDoculous.
+module OutfitSite
+  # A step of the build that can't go on, with a message that says why.
+  class Error < StandardError
+  end
+
+  # Runs git in one folder.
+  class Git
+    # A runner for the repository at +folder+.
+    def initialize: (String folder) -> void
+
+    # Runs git with +arguments+, each passed to git as it is, with no shell,
+    # and returns what git prints on standard output. Passes +input+ on
+    # standard input and +env+ in git's environment. Raises Error when git
+    # fails, with what git printed on standard error, and when git runs past
+    # +timeout+ seconds, after it ends git and every process git started.
+    # With no +timeout+, waits for git however long it runs.
+    def run: (*String arguments, ?input: String, ?env: Hash[String, String], ?timeout: Numeric?) -> String
+  end
+
+  # The repository that RDoculous builds the site from, made in a new folder
+  # from a checkout of outfit-rb/.github.
+  class Project
+    # The path of the organization's profile in outfit-rb/.github, which is
+    # the site's main page.
+    PROFILE: String
+
+    # The path at which RDoculous reads its settings, in this repository and
+    # in the project.
+    SETTINGS: String
+
+    # A project to be made at +folder+, which must be missing or empty.
+    def initialize: (String folder) -> void
+
+    # Makes the project: a clone of the git repository at +docs+, holding the
+    # files of its checkout as they are, without symbolic links and files git
+    # ignores, with the checkout's PROFILE as its README.md, and with the
+    # settings file at +settings+ at SETTINGS. Changes nothing at +docs+.
+    # Raises Error when git can't read +docs+.
+    def assemble: (docs: String, settings: String) -> void
+  end
+end

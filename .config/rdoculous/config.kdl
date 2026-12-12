@@ -1,0 +1,3 @@
+// RDoculous's settings for the site. bin/site puts this file where
+// RDoculous reads it, in the project it builds.
+name "Outfit"

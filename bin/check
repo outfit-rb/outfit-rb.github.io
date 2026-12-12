@@ -1,0 +1,29 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Runs the tests, and fails when they leave a line or a branch of lib/
+# unrun, or when rbs can't read the declarations in sig/. The standard
+# library's Coverage measures the tests, so the checks need no gem beyond
+# minitest and rbs, which come with Ruby.
+require "coverage"
+Coverage.start(lines: true, branches: true)
+
+root = File.expand_path("..", __dir__)
+lib = File.join(root, "lib")
+$LOAD_PATH.unshift(lib, File.join(root, "test"))
+require "minitest"
+Dir[File.join(root, "test", "**", "*_test.rb")].each { require it }
+passed = Minitest.run(ARGV)
+
+unrun = Coverage.result.select { |file, _| file.start_with?("#{lib}/") }.flat_map do |file, result|
+  lines = result[:lines].each_with_index.filter_map { |count, index| "#{file}:#{index + 1}" if count&.zero? }
+  branches = result[:branches].values.flat_map(&:to_a).filter_map do |(kind, _, line), count|
+    "#{file}:#{line}: the #{kind} branch" if count.zero?
+  end
+  lines + branches
+end
+warn "bin/check: the tests never run #{unrun.join(", ")}" unless unrun.empty?
+
+declared = system("rbs", "-I", File.join(root, "sig"), "validate", out: File::NULL)
+
+exit(passed && unrun.empty? && declared)
