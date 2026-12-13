@@ -33,4 +33,16 @@ module OutfitSite
     # Raises Error when git can't read +docs+.
     def assemble: (docs: String, settings: String) -> void
   end
+
+  # The folder that RDoculous wrote the site into.
+  class Site
+    # A site in the folder at +folder+.
+    def initialize: (String folder) -> void
+
+    # Puts every page of trunk/ at its path under the site's root, so that
+    # trunk's main page is the site's index.html, in place of the list of
+    # versions, and removes trunk/. The other versions' folders stay where
+    # they are.
+    def move_trunk_to_root: () -> void
+  end
 end
