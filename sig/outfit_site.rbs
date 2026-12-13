@@ -42,7 +42,9 @@ module OutfitSite
     # Puts every page of trunk/ at its path under the site's root, so that
     # trunk's main page is the site's index.html, in place of the list of
     # versions, and removes trunk/. The other versions' folders stay where
-    # they are.
+    # they are. Each moved page's data-libraries attribute, on the script tag
+    # that loads rdoculous.js, loses its first "../", so that it leads to
+    # libraries/ without a step above the site's root.
     def move_trunk_to_root: () -> void
   end
 end

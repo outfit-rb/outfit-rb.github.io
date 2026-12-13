@@ -1,6 +1,6 @@
 # Outfit's documentation site
 
-What builds [outfit-rb.github.io](https://outfit-rb.github.io): [RDoculous](https://github.com/setdef/RDoculous), from the docs in [outfit-rb/.github](https://github.com/outfit-rb/.github), the repository that also holds the organization's profile. The site's main page is that profile, `profile/README.md`, so github.com/outfit-rb and the site show the same text, and each page of `docs/` is at its path under the site's root, such as `docs/how-to/install-with-mise_md.html`. RDoculous also writes `latest/`, a copy of those pages, and `libraries/`, the scripts that draw the math and diagrams of a page.
+What builds [outfit-rb.github.io](https://outfit-rb.github.io): [RDoculous](https://github.com/setdef/RDoculous), from the docs in [outfit-rb/.github](https://github.com/outfit-rb/.github), the repository that also holds the organization's profile. The site's main page is that profile, `profile/README.md`, so github.com/outfit-rb and the site show the same text, and each page of `docs/` is at its path under the site's root, such as `docs/how-to/install-with-mise_md.html`. RDoculous also writes `latest/`, a copy of those pages, and `libraries/`, the scripts that draw the math and diagrams of a page. RDoculous writes trunk's pages under `trunk/`, so `bin/site` moves them to the root and shortens the `data-libraries` path of each by one folder, which leaves every path in the site inside its root.
 
 To build the site, check out outfit-rb/.github beside this repository, install [mise](https://mise.jdx.dev), and run:
 
