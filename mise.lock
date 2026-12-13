@@ -3,26 +3,26 @@
 lockfile_version = 5
 
 [[tools."github:setdef/RDoculous"]]
-version = "0.4.1"
+version = "0.5.4"
 backend = "github:setdef/RDoculous"
-specifiers = ["0.4.1"]
+specifiers = ["0.5.4"]
 
 [tools."github:setdef/RDoculous"."platforms.linux-arm64"]
-checksum = "sha256:35e5b888a3e19501cb314c2a1bbe27079107ab8c3971efe4b1ccea7f1f6b3b44"
-url = "https://github.com/setdef/RDoculous/releases/download/v0.4.1/rdoculous-aarch64-linux.tar.gz"
-url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/873023638"
+checksum = "sha256:db08078cb5091176abac635caeb0dfb3fe0c3e999f26567788d094b22ab260ab"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.5.4/rdoculous-aarch64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/874368974"
 provenance = "github-attestations"
 
 [tools."github:setdef/RDoculous"."platforms.linux-x64"]
-checksum = "sha256:6582c44a184628d108294138200a5ded1db165865ed12d2fa39c492df1078132"
-url = "https://github.com/setdef/RDoculous/releases/download/v0.4.1/rdoculous-x86_64-linux.tar.gz"
-url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/873024040"
+checksum = "sha256:358c67829488715aad36701be0106599719c8b2b4b980006b471516c6f719440"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.5.4/rdoculous-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/874369417"
 provenance = "github-attestations"
 
 [tools."github:setdef/RDoculous"."platforms.macos-arm64"]
-checksum = "sha256:90e6c5f731ec7dc54b2f853e46e6c7f4f956cca8461daa1c54b90885721bf5ea"
-url = "https://github.com/setdef/RDoculous/releases/download/v0.4.1/rdoculous-arm64-darwin.tar.gz"
-url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/873023766"
+checksum = "sha256:07bba1039420ef25459798151c46ea391461e47633e3c7f4c98676d0b2448e0a"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.5.4/rdoculous-arm64-darwin.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/874369157"
 provenance = "github-attestations"
 
 [[tools.ruby]]
