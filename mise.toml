@@ -9,4 +9,4 @@ ruby = "4.0"
 # RDoculous's archive holds the app in a folder named for its platform. With
 # strip_components and bin_path, mise puts the app's rdoculous on PATH, not
 # the Ruby it carries.
-"github:setdef/RDoculous" = { version = "0.1.4", strip_components = 1, bin_path = "." }
+"github:setdef/RDoculous" = { version = "0.4.1", strip_components = 1, bin_path = "." }

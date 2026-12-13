@@ -19,10 +19,6 @@ module OutfitSite
   # The repository that RDoculous builds the site from, made in a new folder
   # from a checkout of outfit-rb/.github.
   class Project
-    # The path of the organization's profile in outfit-rb/.github, which is
-    # the site's main page.
-    PROFILE: String
-
     # The path at which RDoculous reads its settings, in this repository and
     # in the project.
     SETTINGS: String
@@ -30,10 +26,10 @@ module OutfitSite
     # A project to be made at +folder+, which must be missing or empty.
     def initialize: (String folder) -> void
 
-    # Makes the project: a clone of the git repository at +docs+, holding the
-    # files of its checkout as they are, without symbolic links and files git
-    # ignores, with the checkout's PROFILE as its README.md, and with the
-    # settings file at +settings+ at SETTINGS. Changes nothing at +docs+.
+    # Makes the project: a clone of the git repository at +docs+, at the commit
+    # +docs+ has checked out, with a copy of the settings file at +settings+
+    # at SETTINGS. A change in the checkout that isn't committed doesn't reach
+    # the project, and nothing changes at +docs+.
     # Raises Error when git can't read +docs+.
     def assemble: (docs: String, settings: String) -> void
   end
