@@ -7,3 +7,7 @@ main-page "profile/README.md"
 // RDoculous fails the build when a link between the site's pages, or to a
 // heading on one, leads nowhere, so the Pages workflow never publishes it.
 check-links #true
+// The README at outfit-rb/.github's root tells a visitor to that repository
+// what it holds. It is no page of the documentation, and as one it would add
+// a link to every page's sidebar, the main page's included.
+exclude "README.md"
