@@ -13,3 +13,4 @@ check-links #true
 // what it holds. It is no page of the documentation, and as one it would add
 // a link to every page's sidebar, the main page's included.
 exclude "README.md"
+theme "folio"
