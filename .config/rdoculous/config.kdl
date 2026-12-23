@@ -1,5 +1,5 @@
-// RDoculous's settings for the site. bin/site puts this file where
-// RDoculous reads it, in the project it builds.
+// RDoculous's settings for the site. bin/site passes this file to RDoculous,
+// which builds the docs in outfit-rb/.github.
 name "Outfit"
 // outfit-rb/.github keeps the organization's profile in profile/, which is
 // the site's main page.

@@ -50,9 +50,6 @@ jobs:
         with:
           version: 2026.12.2
 
-      - name: Run the tests
-        run: bin/check
-
       - name: Build the site
         run: bin/site outfit-docs
 

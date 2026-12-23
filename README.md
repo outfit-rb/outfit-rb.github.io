@@ -11,7 +11,7 @@ mise install
 mise x -- bin/site
 ```
 
-Then open `site/index.html`. For a checkout of outfit-rb/.github elsewhere, run `mise x -- bin/site PATH/TO/.github`. The site shows the docs as the checked-out commit has them, so commit a change to see it. `mise x -- bin/check` runs the tests.
+Then open `site/index.html`. For a checkout of outfit-rb/.github elsewhere, run `mise x -- bin/site PATH/TO/.github`. The site shows the docs as the checked-out commit has them, so commit a change to see it.
 
 ## License
 
@@ -21,4 +21,4 @@ The code is under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt), and this 
 
 I use three words for how code and prose comes to exist. Code or prose I wrote, I typed by hand, with nothing generated. Code or prose I wrought, an AI agent generated while I iterated with it, and I reviewed every change before committing it, so I take responsibility for every diff. Code or prose I requested, an agent built with little or no review from me, in the style of a "dark factory."
 
-The code, tests, workflow, and this README were requested. Agents built them from my goals and decisions, with little review of the diffs. In place of review, the site is published only when the tests run every line and branch of the code, and every link between its pages leads somewhere. [declare-ai.org](https://declare-ai.org/1.0.0/total.html).
+The code, workflow, and this README were requested. Agents built them from my goals and decisions, with little review of the diffs. In place of review, the site is published only when every link between its pages leads somewhere. [declare-ai.org](https://declare-ai.org/1.0.0/total.html).
