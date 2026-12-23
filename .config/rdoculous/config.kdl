@@ -14,9 +14,11 @@ check-links #true
 // a link to every page's sidebar, the main page's included.
 exclude "README.md"
 theme "folio"
-// The sidebar has a section for each of the four kinds of documentation,
-// in the order docs/README.md gives them. The pages of no kind, the main page
-// and docs/README.md, stay in the Pages section after them.
+// The sidebar starts with the two entry pages, the main page and
+// docs/README.md, and then has a section for each of the four kinds of
+// documentation, in the order docs/README.md gives them. Any other page is in
+// a Pages section at the end.
+section "Start here" path="{profile,docs}/README.md"
 section "Tutorials" path="docs/tutorials/**"
 section "How-to guides" path="docs/how-to/**"
 section "Reference" path="docs/reference/**"
