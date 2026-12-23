@@ -9,4 +9,3 @@ end
 
 require_relative "outfit_site/git"
 require_relative "outfit_site/project"
-require_relative "outfit_site/site"

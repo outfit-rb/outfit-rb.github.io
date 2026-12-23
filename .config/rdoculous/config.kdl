@@ -4,6 +4,8 @@ name "Outfit"
 // outfit-rb/.github keeps the organization's profile in profile/, which is
 // the site's main page.
 main-page "profile/README.md"
+// Each page is at its path in the docs, and the main page is the site's root.
+root "trunk"
 // RDoculous fails the build when a link between the site's pages, or to a
 // heading on one, leads nowhere, so the Pages workflow never publishes it.
 check-links #true
