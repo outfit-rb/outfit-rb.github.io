@@ -1,9 +1,11 @@
-# Builds the site with RDoculous (bin/site) from the docs in outfit-rb/.github,
-# a public repository this job checks out with no token, and publishes it to
-# GitHub Pages: on each push to trunk, when a repository_dispatch of
-# docs-changed says the docs moved, and by hand. mise installs the RDoculous and
-# the Ruby that mise.lock pins, each checked against its SHA-256. Every action
-# is pinned by SHA.
+# Builds the documentation with RDoculous (bin/site) from outfit-rb/.github, a
+# public repository this job checks out with no token, and fails when a link
+# between its pages leads nowhere. outfit.setdef.com serves the documentation,
+# so what this publishes to GitHub Pages is a page at each address of the build
+# that sends the reader there (bin/redirect). It runs on each push to trunk,
+# when a repository_dispatch of docs-changed says the docs moved, and by hand.
+# mise installs the RDoculous and the Ruby that mise.lock pins, each checked
+# against its SHA-256. Every action is pinned by SHA.
 
 name: Pages
 
@@ -50,14 +52,17 @@ jobs:
         with:
           version: 2026.12.2
 
-      - name: Build the site
+      - name: Build the site, which checks its links
         run: bin/site outfit-docs
+
+      - name: Write the redirects
+        run: bin/redirect
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site
+          path: redirect
 
   deploy:
     name: Publish the site

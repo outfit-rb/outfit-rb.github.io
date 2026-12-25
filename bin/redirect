@@ -1,0 +1,76 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Writes redirect/, what GitHub Pages publishes at outfit-rb.github.io, from
+# site/, which bin/site builds. Each page of the build sends its reader to the
+# same path of the documentation on outfit.setdef.com:
+#
+#   mise x -- bin/redirect
+require "erb"
+require "fileutils"
+require "json"
+
+# Where the documentation is read, and where each page of it is.
+HOME = "https://outfit.setdef.com/"
+PAGES = "#{HOME}docs/latest/"
+
+# outfit-rb.github.io has each page at the root and again under latest/, and
+# had it under trunk/. All three are one page on outfit.setdef.com.
+ALIASES = %r{\A(?:(?:latest|trunk)/)+}
+
+def address(path) = path == "index.html" ? HOME : PAGES + path.sub(ALIASES, "")
+
+# A page whose script runs keeps the reader's heading and query, which a
+# refresh would drop, so the refresh is for a browser without scripts alone.
+def page(url, destination: "#{JSON.generate(url)} + location.search + location.hash")
+  link = ERB::Util.html_escape(url)
+  <<~HTML
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Outfit's documentation has moved</title>
+    <link rel="canonical" href="#{link}">
+    <script>location.replace(#{destination});</script>
+    <noscript><meta http-equiv="refresh" content="0; url=#{link}"></noscript>
+    </head>
+    <body>
+    <p>Outfit's documentation has moved to <a href="#{link}">#{link}</a>.</p>
+    </body>
+    </html>
+  HTML
+end
+
+# GitHub Pages serves 404.html at any address it has no file for, so its
+# script reads the path from the address the reader asked for. One address
+# can't be the canonical address of them all, so the page claims none.
+def missing_page
+  destination = <<~JS.strip
+    (function () {
+      var path = location.pathname.replace(/^\\/+/, "").replace(/^(?:(?:latest|trunk)\\/)+/, "");
+      var url = path === "" ? #{JSON.generate(HOME)} : #{JSON.generate(PAGES)} + path;
+      return url + location.search + location.hash;
+    })()
+  JS
+  page(HOME, destination:).sub(/^<link rel="canonical".*\n/, "")
+end
+
+# An agent reads a page's Markdown file and llms.txt without a browser, so
+# each says in its own text where it is now.
+def note(url) = "Outfit's documentation has moved. This file is at <#{url}>.\n"
+
+root = File.expand_path("..", __dir__)
+built = File.join(root, "site")
+abort "bin/redirect: no build at #{built}; run bin/site first" unless File.file?(File.join(built, "index.html"))
+
+output = File.join(root, "redirect")
+FileUtils.rm_rf(output)
+paths = Dir.glob(["**/*.html", "**/*.md", "**/llms.txt"], base: built).reject { it.start_with?("libraries/") }
+pages = paths.to_h { |path| [path, path.end_with?(".html") ? page(address(path)) : note(address(path))] }
+pages.merge("404.html" => missing_page).each do |path, text|
+  file = File.join(output, path)
+  FileUtils.mkdir_p(File.dirname(file))
+  File.write(file, text)
+end
