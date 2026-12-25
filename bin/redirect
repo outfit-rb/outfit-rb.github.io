@@ -69,6 +69,9 @@ output = File.join(root, "redirect")
 FileUtils.rm_rf(output)
 paths = Dir.glob(["**/*.html", "**/*.md", "**/llms.txt"], base: built).reject { it.start_with?("libraries/") }
 pages = paths.to_h { |path| [path, path.end_with?(".html") ? page(address(path)) : note(address(path))] }
+# Each page under latest/ had an address without it too, which keeps its
+# redirect whether or not the build has a page there.
+paths.grep(%r{\Alatest/}).each { pages[it.delete_prefix("latest/")] ||= pages.fetch(it) }
 pages.merge("404.html" => missing_page).each do |path, text|
   file = File.join(output, path)
   FileUtils.mkdir_p(File.dirname(file))
