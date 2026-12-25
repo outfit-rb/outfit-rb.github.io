@@ -1,8 +1,10 @@
 # Outfit's documentation site
 
-The code that builds [outfit-rb.github.io](https://outfit-rb.github.io/) with [RDoculous](https://github.com/setdef/RDoculous). To use Outfit's rubies, read [the documentation](https://github.com/outfit-rb/.github/blob/trunk/docs/README.md). Its pages, and the site's main page, are in [outfit-rb/.github](https://github.com/outfit-rb/.github), so change them there.
+Outfit's documentation is at [outfit.setdef.com](https://outfit.setdef.com). This repository has the [settings](.config/rdoculous/config.kdl) that [RDoculous](https://github.com/setdef/RDoculous) builds it with, and the code that sends each visitor of [outfit-rb.github.io](https://outfit-rb.github.io/) to the same page there. The pages are in [outfit-rb/.github](https://github.com/outfit-rb/.github), so change them there.
 
-## Build the site
+When the pages or the settings change, the [Pages workflow](.github/workflows/pages.yml) builds the documentation, and fails if a link between two pages leads nowhere.
+
+## Build the documentation
 
 Check out outfit-rb/.github beside this repository, install [mise](https://mise.jdx.dev), and run:
 
@@ -11,7 +13,9 @@ mise install
 mise x -- bin/site
 ```
 
-Then open `site/index.html`. For a checkout of outfit-rb/.github elsewhere, run `mise x -- bin/site PATH/TO/.github`. The site shows the docs as the checked-out commit has them, so commit a change to see it.
+Then open `site/index.html`. For a checkout of outfit-rb/.github elsewhere, run `mise x -- bin/site PATH/TO/.github`. The build has the pages as the checked-out commit has them, so commit a change to see it.
+
+To then write the pages that send visitors on, run `mise x -- bin/redirect`. It puts them in `redirect`, which the Pages workflow publishes.
 
 ## License
 
@@ -21,4 +25,4 @@ The code is under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt), and this 
 
 I use three words for how code and prose comes to exist. Code or prose I wrote, I typed by hand, with nothing generated. Code or prose I wrought, an AI agent generated while I iterated with it, and I reviewed every change before committing it, so I take responsibility for every diff. Code or prose I requested, an agent built with little or no review from me, in the style of a "dark factory."
 
-The code, workflow, and this README were requested. Agents built them from my goals and decisions, with little review of the diffs. In place of review, the site is published only when every link between its pages leads somewhere. [declare-ai.org](https://declare-ai.org/1.0.0/total.html).
+The code, workflow, and this README were requested. Agents built them from my goals and decisions, with little review of the diffs. In place of review, outfit-rb.github.io is published only when every link between the documentation's pages leads somewhere. [declare-ai.org](https://declare-ai.org/1.0.0/total.html).
