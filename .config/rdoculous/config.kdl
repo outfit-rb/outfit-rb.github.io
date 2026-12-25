@@ -23,3 +23,6 @@ section "Tutorials" path="docs/tutorials/**"
 section "How-to guides" path="docs/how-to/**"
 section "Reference" path="docs/reference/**"
 section "Explanation" path="docs/explanation/**"
+// RDoculous reads the style sheet, as it reads the pages, from the commit
+// checked out in outfit-rb/.github.
+style-sheet ".github/site.css"
