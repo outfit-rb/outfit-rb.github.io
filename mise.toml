@@ -8,5 +8,10 @@ min_version = "2026.12.2"
 ruby = "4.0"
 # RDoculous's archive holds the app in a folder named for its platform. With
 # strip_components and bin_path, mise puts the app's rdoculous on PATH, not
-# the Ruby it carries.
-"github:setdef/RDoculous" = { version = "0.9.1", strip_components = 1, bin_path = "." }
+# the Ruby it carries. RDoculous 0.9.2 is the last release with a macOS app, so
+# macOS stays on it, and the other systems, the Pages workflow's Linux among
+# them, take the newest release.
+"github:setdef/RDoculous" = [
+  { version = "0.10.1", os = ["linux", "windows"], strip_components = 1, bin_path = "." },
+  { version = "0.9.2", os = ["macos"], strip_components = 1, bin_path = "." },
+]

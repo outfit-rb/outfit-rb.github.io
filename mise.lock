@@ -3,26 +3,31 @@
 lockfile_version = 5
 
 [[tools."github:setdef/RDoculous"]]
-version = "0.9.1"
+version = "0.9.2"
 backend = "github:setdef/RDoculous"
-specifiers = ["0.9.1"]
+specifiers = ["0.9.2"]
+
+[tools."github:setdef/RDoculous"."platforms.macos-arm64"]
+checksum = "sha256:311a9320ee573ed3ebbd92c983713dbfc9a7140a276fa4a040601e373ed2ff8c"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.9.2/rdoculous-arm64-darwin.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/936466038"
+provenance = "github-attestations"
+
+[[tools."github:setdef/RDoculous"]]
+version = "0.10.1"
+backend = "github:setdef/RDoculous"
+specifiers = ["0.10.1"]
 
 [tools."github:setdef/RDoculous"."platforms.linux-arm64"]
-checksum = "sha256:5ce3637eab72986608247aedb2b5487afee565e3cd813362176373c95504ecbc"
-url = "https://github.com/setdef/RDoculous/releases/download/v0.9.1/rdoculous-aarch64-linux.tar.gz"
-url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/919923910"
+checksum = "sha256:06a99dfa10ec4973e39f11d4fd2310d39c19cae007b64fda352fa3c6da4c64c3"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.10.1/rdoculous-aarch64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/939203003"
 provenance = "github-attestations"
 
 [tools."github:setdef/RDoculous"."platforms.linux-x64"]
-checksum = "sha256:5aef373d0b7047c67a30aa542e0402b205f09bc07e0ba1647ab7007de8e45d12"
-url = "https://github.com/setdef/RDoculous/releases/download/v0.9.1/rdoculous-x86_64-linux.tar.gz"
-url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/919924723"
-provenance = "github-attestations"
-
-[tools."github:setdef/RDoculous"."platforms.macos-arm64"]
-checksum = "sha256:0462ff1b3f95b6d223eda43d8df1310dec1e9e6e069d66769cb1e31c978167e3"
-url = "https://github.com/setdef/RDoculous/releases/download/v0.9.1/rdoculous-arm64-darwin.tar.gz"
-url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/919924348"
+checksum = "sha256:9f36a8a2e0342d56c74de4896c5bf3af509e6b858401b18556e976d98b45ccdb"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.10.1/rdoculous-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/939203741"
 provenance = "github-attestations"
 
 [[tools.ruby]]
