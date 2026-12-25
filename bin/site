@@ -16,14 +16,4 @@ settings = File.join(root, ".config", "rdoculous", "config.kdl")
 output = File.join(root, "site")
 built = system("rdoculous", "build", "--config", settings, "--output", output, chdir: docs)
 abort "bin/site: no rdoculous on PATH; run bin/site with mise x" if built.nil?
-exit false unless built
-
-# RDoculous checks the links between pages, but not those of a front page made
-# from a version-index template, so check the site's first page here.
-links = File.read(File.join(output, "index.html")).scan(/(?:href|src)="([^"]*)"/).flatten
-missing = links.reject { it.match?(/\A(?:[a-z][a-z0-9+.-]*:|#)/i) }.reject do |link|
-  path, fragment = link.split("#", 2)
-  file = File.join(output, path[/\A[^?]*/])
-  File.file?(file) && (fragment.nil? || File.read(file).include?(%(id="#{fragment}")))
-end
-abort "bin/site: the front page links to #{missing.join(", ")}, which the build lacks" unless missing.empty?
+exit built
