@@ -1,6 +1,6 @@
 # Outfit's documentation site
 
-Outfit's documentation is at [outfit.setdef.com](https://outfit.setdef.com). This repository has the [settings](.config/rdoculous/config.kdl) that [RDoculous](https://github.com/setdef/RDoculous) builds it with, and the code that sends each visitor of [outfit-rb.github.io](https://outfit-rb.github.io/) to the same page there. The pages are in [outfit-rb/.github](https://github.com/outfit-rb/.github), so change them there.
+Outfit's documentation is at [outfit.setdef.com/docs](https://outfit.setdef.com/docs/). This repository has the [settings](.config/rdoculous/config.kdl) that [RDoculous](https://github.com/setdef/RDoculous) builds it with, and the code that sends each visitor of [outfit-rb.github.io](https://outfit-rb.github.io/) to the same page there. The pages are in [outfit-rb/.github](https://github.com/outfit-rb/.github), so change them there.
 
 When the pages or the settings change, the [Pages workflow](.github/workflows/pages.yml) builds the documentation, and fails if a link between two pages leads nowhere.
 
